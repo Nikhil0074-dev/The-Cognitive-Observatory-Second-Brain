@@ -1,0 +1,52 @@
+services:
+  postgres:
+    image: postgres:16
+    environment: {POSTGRES_USER: sb, POSTGRES_PASSWORD: sb, POSTGRES_DB: secondbrain}
+    volumes: ["pg:/var/lib/postgresql/data","./db/init.sql:/docker-entrypoint-initdb.d/init.sql"]
+    ports: ["5432:5432"]
+    healthcheck:
+      # TCP check on purpose: during first-run init Postgres only listens on a socket, so a socket check would report ready too early
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U sb -d secondbrain"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+  redis:
+    image: redis:7
+    ports: ["6379:6379"]
+  qdrant:
+    image: qdrant/qdrant:latest
+    volumes: ["qd:/qdrant/storage"]
+    ports: ["6333:6333"]
+  neo4j:
+    image: neo4j:5
+    environment: {NEO4J_AUTH: neo4j/secondbrain}
+    volumes: ["neo:/data"]
+    ports: ["7474:7474","7687:7687"]
+  backend:
+    build: .
+    env_file: .env
+    environment:
+      DATABASE_URL: postgres://sb:sb@postgres:5432/secondbrain
+      REDIS_URL: redis://redis:6379
+      QDRANT_URL: http://qdrant:6333
+      NEO4J_URL: bolt://neo4j:7687
+      TRUST_PROXY: "1"   # the frontend's nginx sits in front: use the real client IP for rate limits and the audit log
+    restart: unless-stopped   # Qdrant/Neo4j may still be starting on first boot; the API retries until they are up
+    depends_on:
+      postgres: {condition: service_healthy}
+      redis: {condition: service_started}
+      qdrant: {condition: service_started}
+      neo4j: {condition: service_started}
+    ports: ["3000:3000"]
+  frontend:
+    build: ./frontend
+    depends_on: [backend]
+    ports: ["8080:80"]
+  # Optional local embeddings (BGE) via Hugging Face TEI: docker compose --profile local-embeddings up --build
+  embeddings:
+    profiles: ["local-embeddings"]
+    image: ghcr.io/huggingface/text-embeddings-inference:cpu-1.5
+    command: ["--model-id", "BAAI/bge-large-en-v1.5"]
+    volumes: ["hf:/data"]
+    ports: ["8081:80"]
+volumes: {pg: {}, qd: {}, neo: {}, hf: {}}
