@@ -3,9 +3,8 @@
 Search your notes by meaning, see how they connect, and ask questions of your own knowledge. Notes from Markdown, text, PDF (scans too, via OCR), DOCX, images, Notion, GitHub, Google Drive, OneNote, Zotero and Obsidian vaults are chunked, embedded, stored in Qdrant, linked in a Neo4j graph, clustered, and shown as an interactive map (network, clusters, timeline, node map, 3D universe) with a cited assistant on top.
 
 **Status:** the core pipeline (ingest, embed, search, clustering, auth, MFA, audit, erasure) was verified end to end on real Postgres, Redis and Qdrant. Anything needing Neo4j, OpenAI, Notion, GitHub or an Anthropic key has not been run live. See [docs/verification.md](docs/verification.md) for exactly what was and wasn't tested.
-
-A structured project/thesis report draft (requirements status, design, evaluation, a protocol for the retrieval-quality study that has not been done): [docs/REPORT.md](docs/REPORT.md). For presenting the project (demo script, design reasoning, likely questions, how to describe what is unverified): [docs/VIVA.md](docs/VIVA.md).
-
+![work flow](docs/diagram.png)
+A structured project/thesis report draft (requirements status, design, evaluation, a protocol for the retrieval-quality study that has not been done): [docs/REPORT.md](docs/REPORT.md).
 ## Screenshots
 - ![Network view (demo data)](docs/screenshots/01-network.png) 
 - ![Cluster view with hulls and labels](docs/screenshots/02-cluster.png)
@@ -107,5 +106,3 @@ RATE_LIMIT_PER_MIN=100
 ## Layout
 `src/` NestJS API (auth, ingestion, embeddings, search, graph, assistant, audit) · `frontend/src/` React + Vite UI · `db/init.sql` schema · `scripts/smoke.sh` · `docs/` architecture, verification, screenshots · `.github/workflows/ci.yml`
 
-## Not implemented
-BERTopic itself (topics use c-TF-IDF on the existing clusters; no UMAP/HDBSCAN), Vault/WAF/Prometheus, real-time collaboration and comments, note authorship (who added what), invite emails (an invite applies when that address registers; nothing is sent). Google Drive, OneNote, Zotero and local embeddings were verified against local mock servers only. The code is compact (~2.5k lines): treat it as a solid foundation, not a finished product.
