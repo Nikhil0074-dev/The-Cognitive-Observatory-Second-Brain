@@ -7,22 +7,22 @@ Search your notes by meaning, see how they connect, and ask questions of your ow
 A structured project/thesis report draft (requirements status, design, evaluation, a protocol for the retrieval-quality study that has not been done): [docs/REPORT.md](docs/REPORT.md). For presenting the project (demo script, design reasoning, likely questions, how to describe what is unverified): [docs/VIVA.md](docs/VIVA.md).
 
 ## Screenshots
-- [Network view (demo data)](docs/screenshots/01-network.png)
-- [Cluster view with hulls and labels](docs/screenshots/02-cluster.png)
-- [Timeline view](docs/screenshots/03-timeline.png)
-- [3D Universe](docs/screenshots/11-universe-3d.png)
-- [Synaptic pulse on selection](docs/screenshots/05-synaptic-pulse.png)
-- [Discovery with evidence](docs/screenshots/06-insight-evidence.png)
-- [Ask your notes, cited answer](docs/screenshots/07-ask-assistant.png)
-- [Node map (React Flow)](docs/screenshots/20-node-map.png)
-- [Links and backlinks in the note panel](docs/screenshots/22-links-backlinks.png)
-- [Team workspace management](docs/screenshots/23-team.png)
-- [Topics with an emerging theme](docs/screenshots/24-topics.png)
-- [Viewer role: controls hidden](docs/screenshots/25-viewer-view.png)
-- [Phone-sized layout](docs/screenshots/26-mobile.png)
-- [Real backend, no demo data](docs/screenshots/14-real-backend.png)
-- [Settings](docs/screenshots/15-settings.png)
-- [MFA setup](docs/screenshots/17-mfa-setup.png)
+- ![Network view (demo data)](docs/screenshots/01-network.png) 
+- ![Cluster view with hulls and labels](docs/screenshots/02-cluster.png)
+- ![Timeline view](docs/screenshots/03-timeline.png)
+- ![3D Universe](docs/screenshots/11-universe-3d.png)
+- ![Synaptic pulse on selection](docs/screenshots/05-synaptic-pulse.png)
+- ![Discovery with evidence](docs/screenshots/06-insight-evidence.png)
+- ![Ask your notes, cited answer](docs/screenshots/07-ask-assistant.png)
+- ![Node map (React Flow)](docs/screenshots/20-node-map.png)
+- ![Links and backlinks in the note panel](docs/screenshots/22-links-backlinks.png)
+- ![Team workspace management](docs/screenshots/23-team.png)
+- ![Topics with an emerging theme](docs/screenshots/24-topics.png)
+- ![Viewer role: controls hidden](docs/screenshots/25-viewer-view.png)
+- ![Phone-sized layout](docs/screenshots/26-mobile.png)
+- ![Real backend, no demo data](docs/screenshots/14-real-backend.png)
+- ![Settings](docs/screenshots/15-settings.png)
+- ![MFA setup](docs/screenshots/17-mfa-setup.png)
 
 ## Quick start
 ```bash
