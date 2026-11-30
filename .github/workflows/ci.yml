@@ -65,8 +65,8 @@ jobs:
           setsid nohup node dist/main.js > api.log 2>&1 &
           for i in $(seq 1 60); do [ "$(curl -s -o /dev/null -w '%{http_code}' localhost:3000/api/audit)" = 401 ] && exit 0; sleep 2; done
           echo "API did not start"; cat api.log; exit 1
-      - run: ./scripts/smoke.sh
-      - run: ./scripts/smoke-team.sh
-      - run: NEO4J_HTTP=http://localhost:7474 NEO4J_AUTH=neo4j:secondbrain ./scripts/smoke-graph.sh
+            - run: bash ./scripts/smoke.sh
+      - run: bash ./scripts/smoke-team.sh
+      - run: NEO4J_HTTP=http://localhost:7474 NEO4J_AUTH=neo4j:secondbrain bash ./scripts/smoke-graph.sh
       - if: failure()
         run: cat api.log
